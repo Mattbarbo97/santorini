@@ -195,3 +195,61 @@ footer small{margin-left:auto;font-weight:500}
  .hero-image{mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(transparent,#000 12%,#000 87%,transparent);mask-composite:intersect}
 }
 @media(max-width:363px){.bar>.btn{display:none}}
+
+/* Formas de contratação */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:48px 53px}
+.services a{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(25px,3.1vw,48px)}
+.services a:first-child{padding-left:0}
+.services a:last-child{padding-right:0}
+.services a+a{border-left:1px solid var(--line)}
+.service-icon{display:grid;place-items:center;color:#145bdb;background:#eaf2ff;width:50px;height:50px;border-radius:14px;transition:transform .2s}
+.services a:nth-child(2) .service-icon{color:#5845df;background:#f0efff}
+.services a:last-child .service-icon{color:#9039da;background:#f7efff}
+.services h2{font-size:clamp(21px,1.72vw,26px);margin:18px 0 10px}
+.services p{font-size:15px;margin-bottom:20px;max-width:360px}
+.services .link{margin-top:auto}
+.services a:hover .link{text-decoration:underline;text-underline-offset:4px}
+.services a:hover .service-icon{transform:translateY(-3px)}
+.catalog{background:#f5f8fd;border-block:1px solid #eaf0f8;padding-block:68px}
+.search{background:#fff}
+.empty{background:#fff}
+.empty-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.empty-actions button{margin:0}
+#sobre .btn{margin-top:25px}
+#duvidas{border-top:1px solid var(--line)}
+.adapt{display:flex;align-items:center;justify-content:space-between;gap:25px;border-top:1px solid var(--line);padding-top:32px}
+.adapt p{font-size:15px;max-width:680px;margin-top:10px}
+.adapt .btn{flex-shrink:0}
+.contact{position:relative}
+.contact-anchor{position:absolute;top:0;left:0}
+.choices{margin:20px 0 0;border:none;padding:0;min-width:0}
+.choices legend{font-weight:700;font-size:13px;margin-bottom:9px;padding:0}
+.choices>div{display:grid;grid-template-columns:1fr 1.23fr 1fr;gap:5px;background:#f2f5fb;border-radius:10px;padding:5px}
+.choices span{display:grid;place-items:center;font-size:13px;cursor:pointer;border-radius:7px;font-weight:750;min-height:42px;color:#47577a}
+.choices input:checked+span{background:var(--gradient);color:white}
+.choices input:focus-visible+span{outline:3px solid #129efc;outline-offset:2px}
+@media(max-width:930px){
+ .services a{padding-inline:20px}.services p{font-size:14px}.services .link{font-size:13px}
+ .services h2{font-size:20px}.hero .actions{gap:8px}
+}
+@media(max-width:740px){
+ .services{grid-template-columns:1fr;padding-block:10px}
+ .services a{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:7px 15px;padding:24px 0}
+ .services a+a{border-left:none;border-top:1px solid var(--line)}
+ .service-icon{grid-row:1/4;width:43px;height:43px;border-radius:12px}
+ .service-icon svg{width:23px}.services h2{margin:0}.services p{margin:0 0 6px;max-width:none}
+ .catalog{padding-block:42px}.adapt{flex-direction:column;align-items:flex-start}
+ .hero .actions .btn{padding-inline:11px}
+}
+@media(max-width:460px){
+ .choices span{font-size:11px}
+ .choices>div{padding:3px;gap:2px}
+}
+@media(max-width:365px){
+ .choices>div{grid-template-columns:1fr}
+ .hero .actions .btn{padding-inline:6px;gap:4px}
+ .services h2{font-size:18px}
+}
+.hero p{text-wrap:balance}
+nav a{white-space:nowrap}
+@media(min-width:931px) and (max-width:1000px){nav{gap:13px}.bar .nav-cta{padding-inline:12px;font-size:12px}}

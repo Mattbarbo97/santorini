@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, MonitorPlay, CircleCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, ClipboardList, CircleCheck, PanelsTopLeft, SlidersHorizontal, CodeXml } from 'lucide-react';
 import { products, type Product } from './products';
 import { whatsappReady, emailReady, whatsappUrl, emailUrl, settings } from './config';
 import './style.css';
@@ -17,9 +17,10 @@ const requestProduct = products.find(p => p.slug === selected || p.slug === sele
 const categories = ['Todos', ...new Set(products.map(p => p.category))];
 const clean = (str: string) => str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const faq = [
-  ['Como escolher o sistema certo?', 'Filtre os sistemas pelo seu segmento ou busque uma necessidade, como estoque ou agendamentos. Se ainda tiver dúvidas, conte como sua empresa trabalha pelo WhatsApp.'],
-  ['Posso ver o sistema antes de contratar?', 'Sim. Escolha um sistema e clique em “Solicitar demonstração” para combinar uma apresentação com a SSI. Para projetos em desenvolvimento, você pode consultar a disponibilidade.'],
-  ['Quanto custa a contratação?', 'As condições variam de acordo com o sistema e as necessidades da empresa. Fale com a SSI para consultar valores, implantação e suporte.'],
+  ['Como funciona a assinatura mensal?', 'Você escolhe um sistema e pode solicitar uma demonstração. A proposta detalha o valor mensal, o suporte e os serviços incluídos. Se houver custo de implantação, ele aparece separado da mensalidade.'],
+  ['Posso pedir uma função nova em um sistema da Santorini?', 'Sim. Diga qual sistema você quer adaptar e descreva a mudança. Avaliamos a viabilidade, o prazo e o custo da personalização antes de iniciar o trabalho.'],
+  ['Quando vale a pena desenvolver um software sob medida?', 'Quando sua operação tem regras que os sistemas disponíveis não atendem. Primeiro entendemos o processo e avaliamos se uma adaptação resolve. Se for preciso criar um sistema novo, definimos com você o que a primeira versão deve fazer.'],
+  ['Como é cobrado um projeto sob medida?', 'O desenvolvimento tem um orçamento próprio. Serviços recorrentes, como hospedagem, manutenção e suporte, podem ser contratados conforme a necessidade da empresa. A proposta separa os custos iniciais dos mensais.'],
   ['A Santorini atende fora de Jacareí?', 'Sim. Fazemos apresentações remotas e podemos combinar visitas presenciais em Jacareí e no Vale do Paraíba.']
 ];
 
@@ -31,24 +32,23 @@ function Brand(){
 }
 function Talk({p, label, style='primary', icon=false}: {p?:Product;label?:string;style?:string;icon?:boolean}){
   const msg = p?.planned ? 'Olá, Santorini! Gostaria de saber quando o '+p.name+' estará disponível.' :
-    p ? 'Olá, Santorini! Gostaria de agendar uma demonstração do '+p.name+' e conhecer as condições de contratação.' :
-    label?.includes('WhatsApp') ? 'Olá, Santorini! Preciso de ajuda para escolher um sistema para a minha empresa.' :
-    'Olá, Santorini! Gostaria de agendar uma demonstração dos sistemas de gestão.';
+    p ? 'Olá, Santorini! Gostaria de agendar uma demonstração do '+p.name+' e conhecer os planos de assinatura.' :
+    'Olá, Santorini! Gostaria de conversar sobre a melhor solução de gestão para a minha empresa.';
   const fallback = p ? prefix+'?produto='+p.slug+'#contato' : anchor('contato');
   return <a className={'btn '+style} href={whatsappUrl(msg)||fallback} target={whatsappReady?'_blank':undefined} rel="noreferrer">
     {icon && <MessageCircle size={18}/>}
-    {style==='nav-cta' ? <><span className="full-label">{p?.planned?'Consultar disponibilidade':'Solicitar demonstração'}</span><span className="short-label">{p?.planned?'Consultar':'Demonstração'}</span></> : label || (p?.planned ? 'Consultar disponibilidade' : 'Solicitar demonstração')}
+    {style==='nav-cta' ? <><span className="full-label">{whatsappReady?'Falar no WhatsApp':'Fale com a SSI'}</span><span className="short-label">{whatsappReady?'WhatsApp':'Contato'}</span></> : label || (p?.planned ? 'Consultar disponibilidade' : 'Solicitar demonstração')}
     {!icon && <ArrowUpRight size={18}/>}
   </a>
 }
 function Header(){
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState(current?'solucoes':'inicio');
-  const links = [['inicio','Início'],['solucoes','Sistemas'],['sobre','Sobre a SSI'],['duvidas','Dúvidas'],['contato','Contato']];
+  const links = [['inicio','Início'],['servicos','Serviços'],['solucoes','Sistemas'],['sobre','Sob medida'],['duvidas','Dúvidas'],['contato','Contato']];
   useEffect(()=>{
     const scroll = () => {
       if (current) return;
-      const visible = ['contato','duvidas','sobre','solucoes'].find(id=>(document.getElementById(id)?.getBoundingClientRect().top??999)<155);
+      const visible = ['contato','duvidas','sobre','solucoes','servicos'].find(id=>(document.getElementById(id)?.getBoundingClientRect().top??999)<155);
       setActive(visible||'inicio');
     };
     const close=(e:KeyboardEvent)=>{if(e.key==='Escape') setOpen(false)};
@@ -60,7 +60,7 @@ function Header(){
     <nav id="menu" className={open?'open':''} aria-label="Principal">
       {links.map(([id,label])=><a key={id} href={anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
     </nav>
-    <Talk p={current} style="nav-cta"/>
+    <Talk p={current} style="nav-cta" icon/>
     <button className="menu-toggle" aria-expanded={open} aria-controls="menu" aria-label={open?'Fechar menu':'Abrir menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
   </div></header>
 }
@@ -68,14 +68,28 @@ function Hero(){
   return <section className="hero" id="inicio"><div className="wrap hero-inner">
     <img className="hero-image" src={img('ssi-stack.webp')} alt="" fetchPriority="high"/>
     <div className="hero-text">
-      <h1>Sistemas de gestão<br/><span>para o seu negócio.</span></h1>
-      <p>Encontre o software da Santorini para organizar as tarefas, as vendas e a operação da sua empresa.</p>
+      <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
+      <p>Escolha um sistema por assinatura, adapte suas funções ou solicite um projeto sob medida.</p>
       <div className="actions">
-        <a className="btn primary" href="#solucoes">Explorar sistemas <ArrowDown size={18}/></a>
-        <Talk label={whatsappReady?'Falar no WhatsApp':'Falar com a SSI'} style="ghost" icon/>
+        <a className="btn primary" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
+        <a className="btn ghost" href="#sob-medida">Pedir projeto sob medida <ArrowUpRight size={18}/></a>
       </div>
     </div>
   </div></section>
+}
+function Services(){
+  const services = [
+    {icon:PanelsTopLeft, title:'Sistemas por assinatura', copy:'Escolha um sistema para o seu setor e conheça os recursos em uma demonstração.', action:'Explorar sistemas', target:'solucoes'},
+    {icon:SlidersHorizontal, title:'Personalização', copy:'Adapte um sistema da Santorini com novos relatórios, integrações ou regras de aprovação.', action:'Solicitar adaptação', target:'personalizacao'},
+    {icon:CodeXml, title:'Projeto sob medida', copy:'Desenvolva um software próprio a partir dos processos e das necessidades da sua empresa.', action:'Descrever meu projeto', target:'sob-medida'}
+  ];
+  return <section id="servicos" className="services wrap" aria-label="Serviços da Santorini">
+    {services.map(({icon:Icon, title, copy, action, target})=><a key={title} href={'#'+target}>
+      <span className="service-icon"><Icon size={26}/></span>
+      <h2>{title}</h2><p>{copy}</p>
+      <span className="link">{action} <ArrowRight size={17}/></span>
+    </a>)}
+  </section>
 }
 function Card({p}:{p:Product}){
   return <article className="card">
@@ -106,9 +120,9 @@ function Catalog(){
     if(!s)url.searchParams.delete('busca');else url.searchParams.set('busca',s);
     history.replaceState(null,'',url);
   }
-  return <section className="catalog wrap" id="solucoes">
+  return <section className="catalog" id="solucoes"><div className="wrap">
     <div className="catalog-head">
-      <h2>Nossos sistemas</h2>
+      <h2>Conheça os sistemas</h2>
       <label className="search"><Search size={19}/><input aria-label="Buscar sistemas" placeholder="Buscar sistemas..." value={q} onChange={e=>filter(category,e.target.value)}/>
         {q&&<button type="button" onClick={()=>filter(category,'')} aria-label="Limpar busca"><X size={18}/></button>}
       </label>
@@ -119,24 +133,25 @@ function Catalog(){
     <span role="status" className="sr">{matches.length} resultados</span>
     <div className="cards">
       {matches.map(p=><Card key={p.slug} p={p}/>)}
-      {!matches.length&&<div className="empty"><h3>Nenhum sistema encontrado</h3><p>Experimente outro termo ou consulte todos os segmentos.</p><button className="link" onClick={()=>filter('Todos','')}>Limpar filtros <X size={16}/></button></div>}
+      {!matches.length&&<div className="empty"><h3>Nenhum sistema encontrado</h3><p>Tente outro termo ou conte o que precisa para avaliarmos um projeto sob medida.</p><div className="empty-actions"><button className="link" onClick={()=>filter('Todos','')}>Limpar filtros <X size={16}/></button><a className="link" href="#sob-medida">Pedir projeto sob medida <ArrowRight size={17}/></a></div></div>}
       {matches.length===products.length&&<aside className="advice">
-        <MessagesSquare size={34}/><h3>Qual é o melhor sistema para sua empresa?</h3>
-        <p>Conte o que precisa organizar. A gente ajuda a escolher.</p>
-        <Talk label={whatsappReady?'Falar no WhatsApp':'Falar com a SSI'} style="ghost" icon/>
+        <SlidersHorizontal size={34}/><h3>Gostou de um sistema, mas falta uma função?</h3>
+        <p>Conte qual recurso faria diferença para sua equipe. Podemos avaliar uma adaptação.</p>
+        <a className="btn ghost" href="#personalizacao">Pedir personalização <ArrowRight size={18}/></a>
       </aside>}
     </div>
-  </section>
+  </div></section>
 }
 function About(){
-  return <section id="sobre" className="soft block"><div className="wrap split">
-    <div><span className="eyebrow">Sobre a SSI</span>
-    <h2>Tecnologia que organiza, simplifica e impulsiona.</h2>
-    <p>A Santorini Sistemas de Informação desenvolve softwares de gestão em Jacareí, SP. Atendemos empresas remotamente e fazemos visitas no Vale do Paraíba mediante agendamento.</p></div>
+  return <section id="sobre" className="block"><div className="wrap split">
+    <div><span className="eyebrow">Desenvolvimento sob medida</span>
+    <h2>Não encontrou o sistema que precisa?</h2>
+    <p>Sua equipe ainda copia pedidos de uma planilha para outra ou precisa cobrar aprovações por mensagem? A Santorini desenvolve software para reunir essas etapas em um só lugar.</p>
+    <a className="btn primary" href="#sob-medida">Solicitar um projeto <ArrowRight size={18}/></a></div>
     <div>{[
-      [MessagesSquare,'Conte como sua empresa trabalha','Quais informações sua equipe tem dificuldade de acompanhar?'],
-      [MonitorPlay,'Conheça o sistema','Na demonstração, veja como as funções do sistema se aplicam à sua rotina.'],
-      [CircleCheck,'Avalie a proposta','Converse com a SSI sobre valores, implantação e suporte antes de decidir.']
+      [MessagesSquare,'Entendemos sua rotina','Você mostra como a equipe trabalha e em quais etapas perde tempo ou precisa refazer tarefas.'],
+      [ClipboardList,'Definimos a primeira versão','Combinamos as funções essenciais e apresentamos uma proposta com etapas, prazos e investimento.'],
+      [CircleCheck,'Planejamos a continuidade','Depois da entrega, você pode contratar hospedagem, suporte, manutenção e novas funcionalidades.']
     ].map(([Icon,title,desc])=><div className="step" key={String(title)}><Icon size={24}/><div><h3>{String(title)}</h3><p>{String(desc)}</p></div></div>)}</div>
   </div></section>
 }
@@ -154,7 +169,7 @@ function Detail({p}:{p:Product}){
         <div><div className="signature"><p.icon size={25}/>{p.name} <small>por SSI</small></div>
         {p.planned&&<span className="planned">Em desenvolvimento</span>}
         <h1>{p.title}</h1><p>{p.intro}</p>
-        <div className="actions"><Talk p={p}/><a className="btn ghost" href={prefix+'?produto='+p.slug+'#contato'}>Fale com a SSI</a></div></div>
+        <div className="actions"><Talk p={p}/><a className="btn ghost" href={prefix+'?produto='+p.slug+'#contato'}>{p.planned?'Falar sobre o projeto':'Consultar planos'}</a></div></div>
         <img className={p.screenshot?'screen':''} src={img(p.screenshot||p.slug+'.webp')} alt={p.screenshot?'Tela do '+p.name:p.alt}/>
       </div>
     </div></section>
@@ -162,26 +177,69 @@ function Detail({p}:{p:Product}){
       <h2>{p.planned?'Módulos previstos':'O que você pode fazer com o '+p.name}</h2>
       <p className="audience">Para quem {p.planned?'estamos desenvolvendo':'é'} o {p.name}? {p.audience}</p>
       <div className="features">{p.features.map(([name,desc])=><article key={name}><h3>{name}</h3><p>{desc}</p></article>)}</div>
-      <Talk p={p} icon label={whatsappReady?'Falar no WhatsApp':'Falar com a SSI'}/>
+      {p.planned ? <Talk p={p}/> : <div className="adapt">
+        <div><h3>Precisa adaptar o {p.name}?</h3><p>Descreva a função que falta na sua rotina. Avaliamos a personalização e apresentamos o orçamento separado da assinatura.</p></div>
+        <a className="btn primary" href={prefix+'?produto='+p.slug+'#personalizacao'}>Pedir personalização <ArrowRight size={17}/></a>
+      </div>}
     </section>
     <section className="soft block"><div className="wrap"><h2>Conheça também</h2>
       <div className="cards">{related.map(x=><Card p={x} key={x.slug}/>)}</div></div></section>
   </>
 }
+const requests = {
+  'assinatura': {
+    title:'Assinatura', question:'O que você quer conhecer no sistema?',
+    example:'Quero acompanhar as despesas de cada veículo da minha frota.',
+    message:(product:string)=>'Quero conhecer os planos de assinatura'+(product?' do '+product:'')+' e agendar uma demonstração',
+  },
+  'personalizacao': {
+    title:'Personalização', question:'Que mudança você precisa no sistema?',
+    example:'Preciso que o gerente aprove orçamentos acima de determinado valor.',
+    message:(product:string)=>'Gostaria de um orçamento para personalizar '+(product?'o '+product:'um sistema da Santorini'),
+  },
+  'sob-medida': {
+    title:'Sob medida', question:'Como podemos ajudar sua empresa?',
+    example:'Hoje recebemos pedidos por mensagem e controlamos a produção em planilhas. Queremos reunir essas etapas.',
+    message:()=> 'Gostaria de solicitar uma proposta de desenvolvimento sob medida',
+  },
+};
+type RequestKind = keyof typeof requests;
+const kinds = Object.keys(requests) as RequestKind[];
+const currentKind = () => kinds.find(key => location.hash === '#'+key);
 type ContactData = {nome:string; empresa:string; cidade:string; telefone:string; produto:string; necessidade:string};
 function Contact() {
-
-  const [form, setForm] = useState<ContactData>({nome:'',empresa:'',cidade:'',telefone:'',produto:requestProduct?.name||'',necessidade:''});
+  const [form, setForm] = useState<ContactData>({nome:'',empresa:'',cidade:'',telefone:'',produto:requestProduct?.planned && currentKind()==='personalizacao'?'':requestProduct?.name||'',necessidade:''});
+  const [kind,setKind] = useState<RequestKind>(currentKind() || 'assinatura');
   const [prepared, setPrepared] = useState('');
   const [status, setStatus] = useState('');
   const update = (key: keyof ContactData, value: string) => {setForm(prev => ({...prev,[key]:value})); setPrepared(''); setStatus('');};
+  const changeKind = (next:RequestKind) => {
+    setKind(next);
+    setPrepared('');
+    setStatus('');
+    if(next==='personalizacao') setForm(prev=>products.some(p=>p.name===prev.produto && p.planned)?{...prev,produto:''}:prev);
+  };
+  useEffect(()=>{
+    const sync=()=>{ const next=currentKind(); if(next) changeKind(next); };
+    window.addEventListener('hashchange',sync);
+    return ()=>window.removeEventListener('hashchange',sync);
+  },[]);
+  const request = requests[kind];
+  const custom = kind==='sob-medida';
+  const planned = !custom && products.some(p=>p.planned && p.name===form.produto);
+  const chosen = !custom && form.produto && form.produto!=='Ainda não sei' ? form.produto : '';
+  const intro = 'Olá, Santorini! ' + (planned ? 'Quero saber quando o '+chosen+' estará disponível' :
+    request.message(chosen)) + '.';
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.nome.trim() || !form.empresa.trim() || !form.cidade.trim() || !form.telefone.trim() || !form.produto || !form.necessidade.trim()) {
-      setStatus('Preencha todos os campos com informações válidas.'); return;
+    if (!form.nome.trim() || !form.empresa.trim() || (!custom && !form.produto) || !form.necessidade.trim()) {
+      setStatus('Preencha os campos obrigatórios.'); return;
     }
-    if (form.telefone.replace(/\D/g,'').length < 10) {setStatus('Informe um telefone com DDD.');return;}
-    setPrepared('Olá, SSI! Gostaria de conhecer suas soluções.\n\nNome: ' + form.nome.trim() + '\nEmpresa: ' + form.empresa.trim() + '\nCidade: ' + form.cidade.trim() + '\nTelefone: ' + form.telefone.trim() + '\nInteresse: ' + form.produto + '\nNecessidade: ' + form.necessidade.trim());
+    if (form.telefone.trim() && form.telefone.replace(/\D/g,'').length < 10) {setStatus('Informe um telefone com DDD.');return;}
+    setPrepared([intro, '', 'Nome: '+form.nome.trim(), 'Empresa: '+form.empresa.trim(),
+      ...(form.cidade.trim()?['Cidade: '+form.cidade.trim()]:[]),
+      ...(form.telefone.trim()?['Telefone: '+form.telefone.trim()]:[]),
+      'Necessidade: '+form.necessidade.trim()].join('\n'));
     setStatus('');
     requestAnimationFrame(()=>document.querySelector('.prepared')?.scrollIntoView({block:'nearest'}));
   };
@@ -190,34 +248,50 @@ function Contact() {
     catch {setStatus('Selecione e copie o texto da mensagem abaixo.');}
   };
   return <section id="contato" className="contact block">
+    {kinds.map(key=><span key={key} id={key} className="contact-anchor" aria-hidden="true"/>)}
     <div className="wrap contact-grid">
       <div className="contact-copy">
         <span className="eyebrow">Entre em contato</span>
-        <h2>Vamos conversar sobre sua empresa?</h2>
-        <p>Peça uma demonstração ou consulte as condições comerciais. {whatsappReady?'Se preferir, fale direto pelo WhatsApp.':''}</p>
+        <h2>De que sua empresa precisa?</h2>
+        <p>Conte como sua equipe trabalha. A Santorini oferece atendimento remoto e visitas agendadas no Vale do Paraíba.</p>
         <div className="contact-channels">
-          {whatsappReady && <a href={whatsappUrl('Olá, SSI! Gostaria de saber mais sobre suas soluções.')} target="_blank" rel="noreferrer"><span><MessageCircle size={22}/></span><div><strong>WhatsApp comercial</strong><small>Iniciar conversa</small></div><ArrowUpRight size={18}/></a>}
-          {emailReady && <a href={emailUrl('Olá, SSI! Gostaria de conhecer as soluções.')}><span><Mail size={22}/></span><div><strong>E-mail</strong><small>{settings.email}</small></div><ArrowUpRight size={18}/></a>}
+          {whatsappReady && <a href={whatsappUrl(intro)} target="_blank" rel="noreferrer"><span><MessageCircle size={22}/></span><div><strong>WhatsApp comercial</strong><small>Iniciar conversa</small></div><ArrowUpRight size={18}/></a>}
+          {emailReady && <a href={emailUrl(intro)}><span><Mail size={22}/></span><div><strong>E-mail</strong><small>{settings.email}</small></div><ArrowUpRight size={18}/></a>}
           <div className="contact-location"><span><MapPin size={22}/></span><div><strong>Jacareí – SP</strong><small>Vale do Paraíba e atendimento remoto</small></div></div>
         </div>
       </div>
       <form className="contact-form" onSubmit={submit}>
-        <h3>Fale sobre seu projeto</h3>
-        <p>Preencha os dados comerciais, sem incluir informações de pacientes ou clientes.</p>
+        <h3>Solicite uma proposta</h3>
+        <fieldset className="choices">
+          <legend>Como podemos ajudar?</legend>
+          <div>{kinds.map(key=><label key={key}>
+            <input className="sr" type="radio" name="atendimento" value={key} checked={kind===key} onChange={()=>{
+              changeKind(key);
+              history.replaceState(null,'','#'+key);
+            }}/>
+            <span>{requests[key].title}</span>
+          </label>)}</div>
+        </fieldset>
         <div className="form-grid">
           <label>Nome<input name="nome" autoComplete="name" required maxLength={100} value={form.nome} onChange={e=>update('nome',e.target.value)} placeholder="Seu nome"/></label>
           <label>Empresa<input name="empresa" autoComplete="organization" required maxLength={120} value={form.empresa} onChange={e=>update('empresa',e.target.value)} placeholder="Nome da empresa"/></label>
-          <label>Cidade<input name="cidade" autoComplete="address-level2" required maxLength={90} value={form.cidade} onChange={e=>update('cidade',e.target.value)} placeholder="Cidade – UF"/></label>
-          <label>Telefone / WhatsApp<input name="telefone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={25} value={form.telefone} onChange={e=>update('telefone',e.target.value)} placeholder="(12) 99999-9999"/></label>
-          <label className="field-full">Produto de interesse<select name="produto" required value={form.produto} onChange={e=>update('produto',e.target.value)}><option value="" disabled>Selecione uma solução</option>{products.map(p=><option key={p.slug}>{p.name}</option>)}<option>Ainda não sei</option></select></label>
-          <label className="field-full">O que você precisa organizar?<textarea name="necessidade" rows={4} required maxLength={1200} value={form.necessidade} onChange={e=>update('necessidade',e.target.value)} placeholder="Conte um pouco sobre sua operação..."/></label>
+          <label>Cidade (opcional)<input name="cidade" autoComplete="address-level2" maxLength={90} value={form.cidade} onChange={e=>update('cidade',e.target.value)} placeholder="Cidade – UF"/></label>
+          <label>Telefone (opcional)<input name="telefone" type="tel" inputMode="tel" autoComplete="tel" maxLength={25} value={form.telefone} onChange={e=>update('telefone',e.target.value)} placeholder="(12) 99999-9999"/></label>
+          {!custom && <label className="field-full">Sistema de interesse
+            <select name="produto" required value={form.produto} onChange={e=>update('produto',e.target.value)}>
+              <option value="" disabled>Selecione um sistema</option>
+              {products.filter(p=>!p.planned || kind==='assinatura').map(p=><option key={p.slug} value={p.name}>{p.name}{p.planned?' (em desenvolvimento)':''}</option>)}
+              <option>Ainda não sei</option>
+            </select>
+          </label>}
+          <label className="field-full">{planned?'O que você espera deste projeto?':request.question}<textarea name="necessidade" rows={4} required maxLength={1200} value={form.necessidade} onChange={e=>update('necessidade',e.target.value)} placeholder={planned?'Conte quais etapas da obra você precisa acompanhar.':request.example}/></label>
         </div>
-        <p className="privacy-note">Os dados são utilizados apenas para montar a mensagem no seu navegador. O conteúdo será enviado somente quando você finalizar o contato no canal escolhido.</p>
+        <p className="privacy-note">Evite dados de clientes ou pacientes. Você poderá revisar a mensagem antes de confirmar o envio. O site não armazena suas respostas.</p>
         <button type="submit" className="btn primary submit-button">Preparar mensagem <ArrowRight size={18}/></button>
         {status && <p className="form-status" role="status">{status}</p>}
         {prepared && <div className="prepared" role="region" aria-label="Mensagem preparada">
           <h4><CheckCircle2 size={18}/> Mensagem pronta</h4>
-          <p>{whatsappReady || emailReady ? 'Escolha o canal e confirme o envio nele.' : 'O canal comercial ainda não foi configurado. Você pode copiar a mensagem; ela não foi enviada.'}</p>
+          <p>{whatsappReady || emailReady ? 'Escolha o canal e confirme o envio nele.' : 'O canal comercial ainda não foi configurado. Copie o texto para enviar depois.'}</p>
           <textarea aria-label="Mensagem preparada" readOnly rows={6} value={prepared}/>
           <div className="prepared-actions">
             {whatsappReady && <a className="btn primary whatsapp-button" href={whatsappUrl(prepared)} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Abrir WhatsApp</a>}
@@ -232,7 +306,7 @@ function Contact() {
 
 function Footer(){
   return <footer><div className="wrap">
-    <Brand/><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sobre a SSI</a><a href={anchor('contato')}>Contato</a>
+    <Brand/><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('contato')}>Contato</a>
     <small>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
   </div></footer>
 }
@@ -242,7 +316,7 @@ function App(){
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
   },[]);
   return <><a href="#principal" className="skip">Pular para o conteúdo</a><Header/>
-    <main id="principal">{current?<Detail p={current}/>:<><Hero/><Catalog/><About/><FAQ/><Contact/></>}</main>
+    <main id="principal">{current?<Detail p={current}/>:<><Hero/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
     <Footer/></>
 }
 createRoot(root).render(<React.StrictMode><App/></React.StrictMode>);

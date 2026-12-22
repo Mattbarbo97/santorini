@@ -1,6 +1,6 @@
 # Santorini Sistemas de Informação
 
-Vitrine de softwares da SSI. A página inicial reúne busca, filtros, informações institucionais e contato. As páginas dos produtos são independentes e podem ser compartilhadas diretamente.
+Site da SSI com sistemas por assinatura, personalização e desenvolvimento sob medida. A página inicial reúne serviços, catálogo com busca e filtros, perguntas frequentes e contato. As páginas dos produtos são independentes e podem ser compartilhadas diretamente.
 
 ## Desenvolvimento
 
@@ -24,5 +24,7 @@ Para validar o TypeScript e gerar o site em `dist/`, execute `npm.cmd run build`
 ## Contato e publicação
 
 A Vercel compila com o preset Vite a partir da raiz do repositório. Defina `VITE_WHATSAPP` (55, DDD e número, somente dígitos) e, se desejado, `VITE_EMAIL` nos ambientes de destino antes do build. Para testar localmente, copie `.env.example` para `.env.local`. Reinicie o servidor local ou refaça o deploy após alterar as variáveis. Todas as variáveis VITE_ ficam visíveis no navegador.
+
+Para divulgar cada serviço, use os links `/#assinatura`, `/#personalizacao` e `/#sob-medida`. O endereço `/?produto=garageflow#personalizacao`, por exemplo, já abre o pedido de adaptação do GarageFlow. Projetos sob medida dispensam a escolha de um produto. A opção de personalização só lista sistemas que não estão marcados como em desenvolvimento.
 
 O formulário monta a mensagem no dispositivo. O visitante confirma o envio no canal escolhido. Não há armazenamento de leads, cobrança ou acesso aos sistemas dos clientes. Sem canais configurados, o formulário ainda permite copiar o texto. O endereço de WhatsApp não é uma credencial. Não coloque tokens, dados de clientes ou chaves de sistemas no site.
