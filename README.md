@@ -34,3 +34,7 @@ O formulário monta a mensagem no dispositivo. O visitante confirma o envio no c
 O build gera o HTML inicial da home e de cada sistema com React, usando os mesmos componentes do navegador. O script `scripts/prerender.mjs` inclui as URLs canônicas, os dados estruturados da empresa, `robots.txt` e `sitemap.xml` no diretório de publicação. O telefone vem de `VITE_WHATSAPP`.
 
 Ao mudar o domínio, ajuste `origin` no script, publique novamente e cadastre a nova propriedade no Search Console. Para conferir a publicação atual, visite `https://santorini-ten.vercel.app/sitemap.xml`. Não use o domínio temporário de uma prévia para cadastrar o sitemap.
+
+## Demonstração Pulso
+
+A página `/demo/` mostra uma academia fictícia. Modalidades, preços e horários ficam em `demo/app.tsx`, com imagens geradas por IA em `public/demo/`. A simulação roda no navegador, sem gravar reservas ou processar pagamentos. O contato comercial usa o WhatsApp da Santorini. A demonstração fica fora do sitemap e usa `noindex`.

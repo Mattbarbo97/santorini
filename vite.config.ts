@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
+        demo: resolve(__dirname, 'demo/index.html'),
         cargoflow: resolve(__dirname, 'cargoflow/index.html'),
         garageflow: resolve(__dirname, 'garageflow/index.html'),
         rdo: resolve(__dirname, 'rdo/index.html'),

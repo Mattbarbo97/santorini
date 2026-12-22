@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, ClipboardList, CircleCheck, PanelsTopLeft, SlidersHorizontal, CodeXml } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, ClipboardList, CircleCheck, PanelsTopLeft, SlidersHorizontal, CodeXml, Play } from 'lucide-react';
 import { products, type Product } from './products';
 import { whatsappReady, emailReady, whatsappUrl, emailUrl, settings } from './config';
 import './style.css';
@@ -49,7 +49,7 @@ function Talk({p, label, style='primary', icon=false}: {p?:Product;label?:string
 function Header(){
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState(current?'solucoes':'inicio');
-  const links = [['inicio','Início'],['servicos','Serviços'],['solucoes','Sistemas'],['sobre','Sob medida'],['duvidas','Dúvidas'],['contato','Contato']];
+  const links = [['inicio','Início'],['demo','Ver demo'],['servicos','Serviços'],['solucoes','Sistemas'],['sobre','Sob medida'],['contato','Contato']];
   useEffect(()=>{
     const scroll = () => {
       if (current) return;
@@ -63,7 +63,7 @@ function Header(){
   return <header><div className="wrap bar">
     <Brand/>
     <nav id="menu" className={open?'open':''} aria-label="Principal">
-      {links.map(([id,label])=><a key={id} href={anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
+      {links.map(([id,label])=><a key={id} href={id==='demo'?prefix+'demo/':anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
     </nav>
     <Talk p={current} style="nav-cta" icon/>
     <button className="menu-toggle" aria-expanded={open} aria-controls="menu" aria-label={open?'Fechar menu':'Abrir menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
@@ -76,11 +76,28 @@ function Hero(){
       <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
       <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e software sob medida.</p>
       <div className="actions">
-        <a className="btn primary" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
-        <a className="btn ghost" href="#sob-medida">Pedir projeto sob medida <ArrowUpRight size={18}/></a>
+        <a className="btn primary hero-demo" href="./demo/"><Play size={17} fill="currentColor"/> Ver demo</a>
+        <a className="btn ghost" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
+
       </div>
     </div>
   </div></section>
+}
+function DemoBanner(){
+  return <aside className="wrap demo-banner" aria-label="Projeto em destaque">
+    <a href="./demo/">
+      <div className="demo-cover">
+        <img src="./demo/funcional.webp" alt="" width="1774" height="887"/>
+        <span aria-hidden="true">PULSO<span>.</span></span>
+      </div>
+      <div className="demo-teaser">
+        <span>Demonstração interativa</span>
+        <h2>Veja o que podemos criar</h2>
+        <p>Explore um site de academia e simule o agendamento de uma aula.</p>
+      </div>
+      <span className="btn"><Play fill="currentColor" size={18}/> Ver demo</span>
+    </a>
+  </aside>
 }
 function Services(){
   const services = [
@@ -311,7 +328,7 @@ function Contact() {
 
 function Footer(){
   return <footer><div className="wrap">
-    <Brand/><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('contato')}>Contato</a>
+    <Brand/><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('duvidas')}>Dúvidas</a><a href={anchor('contato')}>Contato</a>
     <small suppressHydrationWarning>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
   </div></footer>
 }
@@ -321,7 +338,7 @@ export default function App(){
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
   },[]);
   return <><a href="#principal" className="skip">Pular para o conteúdo</a><Header/>
-    <main id="principal">{current?<Detail p={current}/>:<><Hero/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
+    <main id="principal">{current?<Detail p={current}/>:<><Hero/><DemoBanner/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
     <Footer/></>
 }
 if (root) {

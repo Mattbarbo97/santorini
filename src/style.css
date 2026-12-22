@@ -253,3 +253,34 @@ footer small{margin-left:auto;font-weight:500}
 .hero p{text-wrap:balance}
 nav a{white-space:nowrap}
 @media(min-width:931px) and (max-width:1000px){nav{gap:13px}.bar .nav-cta{padding-inline:12px;font-size:12px}}
+
+/* Destaque do portfólio */
+nav a[href$="demo/"]{color:#8dddfa;display:flex;align-items:center;gap:7px}
+nav a[href$="demo/"]:before{content:'';width:7px;height:7px;border-radius:50%;background:#55dffa;box-shadow:0 0 12px #55dffa}
+.hero .hero-demo{min-width:162px;font-size:16px;gap:12px}
+.demo-banner{padding-top:32px}
+.demo-banner>a{display:grid;grid-template-columns:29% 1fr auto;align-items:center;gap:3%;padding-right:4%;overflow:hidden;color:white;border-radius:20px;background:radial-gradient(ellipse at bottom right,#7240f7,transparent 67%),linear-gradient(115deg,#060b18 28%,#152872 61%,#1b5eed);box-shadow:0 10px 30px #112c861c}
+.demo-cover{position:relative;height:100%;min-height:182px;display:flex;align-items:end;isolation:isolate;overflow:hidden;mask-image:linear-gradient(90deg,black 76%,transparent)}
+.demo-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 22%;z-index:-1;transition:transform .5s}
+.demo-cover>span{font:italic 1000 clamp(24px,3vw,44px)/1 Manrope,sans-serif;letter-spacing:-.065em;margin:0 0 8% 10%;text-shadow:0 3px 16px #0007}
+.demo-cover>span span{color:#ceff35}
+.demo-teaser{padding:24px 0}
+.demo-teaser>span{color:#9adaff;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.demo-teaser h2{font-size:clamp(25px,2.36vw,35px);margin:6px 0}
+.demo-teaser p{font-size:15px;color:#e0e7ff;max-width:490px;line-height:1.45}
+.demo-banner .btn{background:white;color:#193691;font-size:17px;padding:16px 27px;border-radius:12px;box-shadow:0 7px 20px #15144833}
+.demo-banner a:hover img{transform:scale(1.05)}
+.demo-banner a:hover .btn{transform:translateY(-3px)}
+@media(max-width:930px){
+ .demo-banner .btn{font-size:14px;padding:12px 16px}.demo-teaser p{font-size:14px}
+}
+@media(max-width:740px){
+ .hero .hero-demo{min-width:135px;font-size:14px}
+ .demo-banner{padding-top:21px}
+ .demo-banner>a{grid-template-columns:38% 1fr;grid-template-rows:auto auto;gap:0 3%;padding-right:4%;border-radius:16px}
+ .demo-cover{grid-row:1/3;mask-image:linear-gradient(90deg,black 72%,transparent)}
+ .demo-cover img{object-position:72% 18%}.demo-cover>span{font-size:20px;margin:0 0 15px 13px}
+ .demo-teaser{padding:19px 0 13px}.demo-teaser>span{font-size:9px;letter-spacing:.06em}
+ .demo-teaser h2{font-size:22px}.demo-teaser p{font-size:12px}
+ .demo-banner .btn{margin-bottom:20px;min-height:41px;font-size:13px;padding:9px 14px;border-radius:8px}
+}
