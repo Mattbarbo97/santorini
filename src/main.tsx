@@ -1,3 +1,4 @@
+import { Stack } from './Stack';
 import React, { useEffect, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, ClipboardList, CircleCheck, PanelsTopLeft, SlidersHorizontal, CodeXml, Play } from 'lucide-react';
@@ -71,7 +72,7 @@ function Header(){
 }
 function Hero(){
   return <section className="hero" id="inicio"><div className="wrap hero-inner">
-    <img className="hero-image" src={img('ssi-stack.webp')} alt=""/>
+    <Stack src={img('ssi-stack.webp')}/>
     <div className="hero-text">
       <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
       <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e software sob medida.</p>
