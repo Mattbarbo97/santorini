@@ -1,17 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ArrowRight, ArrowUpRight, ArrowDown, ArrowLeft, ChevronDown, Search, X, Menu, MessageCircle, CheckCircle2, Mail, MapPin, Clipboard, LayoutGrid, MessagesSquare, ClipboardList, CircleCheck, PanelsTopLeft, SlidersHorizontal, CodeXml } from 'lucide-react';
 import { products, type Product } from './products';
 import { whatsappReady, emailReady, whatsappUrl, emailUrl, settings } from './config';
 import './style.css';
 
-const root = document.getElementById('root')!;
-const current = products.find(p => p.slug === root.dataset.page);
+// O build carrega uma instância deste módulo para cada página do catálogo.
+const root = import.meta.env.SSR ? null : document.getElementById('root');
+const page = import.meta.env.SSR
+  ? new URL(import.meta.url).searchParams.get('page')
+  : root?.dataset.page;
+const current = products.find(p => p.slug === page);
+export { products, settings };
 const prefix = current ? '../' : './';
 const anchor = (target: string) => (current ? '../' : '') + '#' + target;
 const img = (name: string) => prefix + 'images/' + name;
 const href = (p: Product) => prefix + p.slug + '/';
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(import.meta.env.SSR ? '' : location.search);
 const selected = query.get('produto');
 const requestProduct = products.find(p => p.slug === selected || p.slug === selected + 'flow');
 const categories = ['Todos', ...new Set(products.map(p => p.category))];
@@ -66,10 +71,10 @@ function Header(){
 }
 function Hero(){
   return <section className="hero" id="inicio"><div className="wrap hero-inner">
-    <img className="hero-image" src={img('ssi-stack.webp')} alt="" fetchPriority="high"/>
+    <img className="hero-image" src={img('ssi-stack.webp')} alt=""/>
     <div className="hero-text">
       <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
-      <p>Escolha um sistema por assinatura, adapte suas funções ou solicite um projeto sob medida.</p>
+      <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e software sob medida.</p>
       <div className="actions">
         <a className="btn primary" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
         <a className="btn ghost" href="#sob-medida">Pedir projeto sob medida <ArrowUpRight size={18}/></a>
@@ -205,7 +210,7 @@ const requests = {
 };
 type RequestKind = keyof typeof requests;
 const kinds = Object.keys(requests) as RequestKind[];
-const currentKind = () => kinds.find(key => location.hash === '#'+key);
+const currentKind = () => import.meta.env.SSR ? undefined : kinds.find(key => location.hash === '#'+key);
 type ContactData = {nome:string; empresa:string; cidade:string; telefone:string; produto:string; necessidade:string};
 function Contact() {
   const [form, setForm] = useState<ContactData>({nome:'',empresa:'',cidade:'',telefone:'',produto:requestProduct?.planned && currentKind()==='personalizacao'?'':requestProduct?.name||'',necessidade:''});
@@ -253,7 +258,7 @@ function Contact() {
       <div className="contact-copy">
         <span className="eyebrow">Entre em contato</span>
         <h2>De que sua empresa precisa?</h2>
-        <p>Conte como sua equipe trabalha. A Santorini oferece atendimento remoto e visitas agendadas no Vale do Paraíba.</p>
+        <p>A Santorini Sistemas de Informação fica em Jacareí, SP. Atendemos remotamente e fazemos visitas agendadas no Vale do Paraíba.</p>
         <div className="contact-channels">
           {whatsappReady && <a href={whatsappUrl(intro)} target="_blank" rel="noreferrer"><span><MessageCircle size={22}/></span><div><strong>WhatsApp comercial</strong><small>Iniciar conversa</small></div><ArrowUpRight size={18}/></a>}
           {emailReady && <a href={emailUrl(intro)}><span><Mail size={22}/></span><div><strong>E-mail</strong><small>{settings.email}</small></div><ArrowUpRight size={18}/></a>}
@@ -307,11 +312,11 @@ function Contact() {
 function Footer(){
   return <footer><div className="wrap">
     <Brand/><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('contato')}>Contato</a>
-    <small>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
+    <small suppressHydrationWarning>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
   </div></footer>
 }
 
-function App(){
+export default function App(){
   useEffect(()=>{
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
   },[]);
@@ -319,4 +324,10 @@ function App(){
     <main id="principal">{current?<Detail p={current}/>:<><Hero/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
     <Footer/></>
 }
-createRoot(root).render(<React.StrictMode><App/></React.StrictMode>);
+if (root) {
+  const app = <React.StrictMode><App/></React.StrictMode>;
+  // Busca, filtros e solicitações diretas podem mudar a primeira tela do visitante.
+  const customView = currentKind() || ['busca', 'setor', 'produto'].some(param => query.has(param));
+  if (root.hasChildNodes() && !customView) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}

@@ -28,3 +28,9 @@ A Vercel compila com o preset Vite a partir da raiz do repositório. Defina `VIT
 Para divulgar cada serviço, use os links `/#assinatura`, `/#personalizacao` e `/#sob-medida`. O endereço `/?produto=garageflow#personalizacao`, por exemplo, já abre o pedido de adaptação do GarageFlow. Projetos sob medida dispensam a escolha de um produto. A opção de personalização só lista sistemas que não estão marcados como em desenvolvimento.
 
 O formulário monta a mensagem no dispositivo. O visitante confirma o envio no canal escolhido. Não há armazenamento de leads, cobrança ou acesso aos sistemas dos clientes. Sem canais configurados, o formulário ainda permite copiar o texto. O endereço de WhatsApp não é uma credencial. Não coloque tokens, dados de clientes ou chaves de sistemas no site.
+
+## Pesquisa e indexação
+
+O build gera o HTML inicial da home e de cada sistema com React, usando os mesmos componentes do navegador. O script `scripts/prerender.mjs` inclui as URLs canônicas, os dados estruturados da empresa, `robots.txt` e `sitemap.xml` no diretório de publicação. O telefone vem de `VITE_WHATSAPP`.
+
+Ao mudar o domínio, ajuste `origin` no script, publique novamente e cadastre a nova propriedade no Search Console. Para conferir a publicação atual, visite `https://santorini-ten.vercel.app/sitemap.xml`. Não use o domínio temporário de uma prévia para cadastrar o sitemap.
