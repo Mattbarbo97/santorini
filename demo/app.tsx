@@ -70,7 +70,7 @@ function Demo(){
   },[]);
   return <>
     <div className="demo-strip">
-      <div className="wrap"><a href="../"><ArrowLeft size={15}/> Santorini</a><span>Site demonstrativo</span>
+      <div className="wrap"><a href="../#sites"><ArrowLeft size={15}/> Santorini</a><span>Site demonstrativo</span>
       <a href={contact} target="_blank" rel="noreferrer">Quero um site assim <ArrowUpRight size={16}/></a></div>
     </div>
     <header id="inicio"><div className="wrap">

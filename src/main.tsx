@@ -1,3 +1,4 @@
+import { Sites } from './Sites';
 import { DevPage } from './DevPage';
 import { Stack } from './Stack';
 import React, { useEffect, useState } from 'react';
@@ -25,6 +26,7 @@ const requestProduct = products.find(p => p.slug === selected || p.slug === sele
 const categories = ['Todos', ...new Set(products.map(p => p.category))];
 const clean = (str: string) => str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const faq = [
+  ['O que inclui o site de portfólio a partir de R$ 400?', 'A proposta inicial é uma página com a apresentação da marca, serviços e contato por WhatsApp. Confirmamos conteúdo, prazo, domínio e hospedagem na proposta. Agendamentos online, integrações e sistemas de gestão são orçados separadamente.'],
   ['Como funciona a assinatura mensal?', 'Você escolhe um sistema e pode solicitar uma demonstração. A proposta detalha o valor mensal, o suporte e os serviços incluídos. Se houver custo de implantação, ele aparece separado da mensalidade.'],
   ['Posso pedir uma função nova em um sistema da Santorini?', 'Sim. Diga qual sistema você quer adaptar e descreva a mudança. Avaliamos a viabilidade, o prazo e o custo da personalização antes de iniciar o trabalho.'],
   ['Quando vale a pena desenvolver um software sob medida?', 'Quando sua operação tem regras que os sistemas disponíveis não atendem. Primeiro entendemos o processo e avaliamos se uma adaptação resolve. Se for preciso criar um sistema novo, definimos com você o que a primeira versão deve fazer.'],
@@ -52,11 +54,11 @@ function Talk({p, label, style='primary', icon=false}: {p?:Product;label?:string
 function Header(){
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState(devPage?'dev-sob-demanda':current?'solucoes':'inicio');
-  const links = [['demo','Ver demo'],['servicos','Serviços'],['solucoes','Sistemas'],['dev-sob-demanda','Dev sob demanda'],['sobre','Sob medida'],['contato','Contato']];
+  const links = [['sites','Ver demos'],['servicos','Serviços'],['solucoes','Sistemas'],['dev-sob-demanda','Dev sob demanda'],['sobre','Sob medida'],['contato','Contato']];
   useEffect(()=>{
     const scroll = () => {
       if (current || devPage) return;
-      const visible = ['contato','duvidas','sobre','solucoes','servicos'].find(id=>(document.getElementById(id)?.getBoundingClientRect().top??999)<155);
+      const visible = ['contato','duvidas','sobre','solucoes','servicos','sites'].find(id=>(document.getElementById(id)?.getBoundingClientRect().top??999)<155);
       setActive(visible||'inicio');
     };
     const close=(e:KeyboardEvent)=>{if(e.key==='Escape') setOpen(false)};
@@ -66,7 +68,7 @@ function Header(){
   return <header><div className="wrap bar">
     <Brand/>
     <nav id="menu" className={open?'open':''} aria-label="Principal">
-      {links.map(([id,label])=><a key={id} href={id==='demo'||id==='dev-sob-demanda'?prefix+id+'/':anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
+      {links.map(([id,label])=><a key={id} href={id==='dev-sob-demanda'?prefix+id+'/':anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
     </nav>
     <Talk p={current} style="nav-cta" icon/>
     <button className="menu-toggle" aria-expanded={open} aria-controls="menu" aria-label={open?'Fechar menu':'Abrir menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
@@ -76,31 +78,15 @@ function Hero(){
   return <section className="hero" id="inicio"><div className="wrap hero-inner">
     <Stack src={img('ssi-stack.webp')}/>
     <div className="hero-text">
-      <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
-      <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e desenvolvimento sob demanda.</p>
+      <h1>Sites e sistemas<br/><span>para o seu negócio.</span></h1>
+      <p>Apresente sua marca com um site de portfólio a partir de R$ 400. Para organizar sua operação, conheça nossos sistemas de gestão.</p>
       <div className="actions">
-        <a className="btn primary hero-demo" href="./demo/"><Play size={17} fill="currentColor"/> Ver demo</a>
+        <a className="btn primary hero-demo" href="#sites"><Play size={17} fill="currentColor"/> Ver demos</a>
         <a className="btn ghost" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
 
       </div>
     </div>
   </div></section>
-}
-function DemoBanner(){
-  return <aside className="wrap demo-banner" aria-label="Projeto em destaque">
-    <a href="./demo/">
-      <div className="demo-cover">
-        <img src="./demo/funcional.webp" alt="" width="1774" height="887"/>
-        <span aria-hidden="true">PULSO<span>.</span></span>
-      </div>
-      <div className="demo-teaser">
-        <span>Demonstração interativa</span>
-        <h2>Veja o que podemos criar</h2>
-        <p>Explore um site de academia e simule o agendamento de uma aula.</p>
-      </div>
-      <span className="btn"><Play fill="currentColor" size={18}/> Ver demo</span>
-    </a>
-  </aside>
 }
 function Services(){
   const services = [
@@ -332,7 +318,7 @@ function Contact() {
 
 function Footer(){
   return <footer><div className="wrap">
-    <Brand/><a href={prefix+'dev-sob-demanda/'}>Dev sob demanda</a><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('duvidas')}>Dúvidas</a><a href={anchor('contato')}>Contato</a>
+    <Brand/><a href={anchor('sites')}>Sites</a><a href={prefix+'dev-sob-demanda/'}>Dev sob demanda</a><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('duvidas')}>Dúvidas</a><a href={anchor('contato')}>Contato</a>
     <small suppressHydrationWarning>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
   </div></footer>
 }
@@ -342,7 +328,7 @@ export default function App(){
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
   },[]);
   return <><a href="#principal" className="skip">Pular para o conteúdo</a><Header/>
-    <main id="principal">{devPage?<DevPage/>:current?<Detail p={current}/>:<><Hero/><DemoBanner/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
+    <main id="principal">{devPage?<DevPage/>:current?<Detail p={current}/>:<><Hero/><Sites/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
     <Footer/></>
 }
 if (root) {
