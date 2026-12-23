@@ -1,3 +1,4 @@
+import { DevPage } from './DevPage';
 import { Stack } from './Stack';
 import React, { useEffect, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
@@ -13,8 +14,9 @@ const page = import.meta.env.SSR
   : root?.dataset.page;
 const current = products.find(p => p.slug === page);
 export { products, settings };
-const prefix = current ? '../' : './';
-const anchor = (target: string) => (current ? '../' : '') + '#' + target;
+const devPage = page === 'dev-sob-demanda';
+const prefix = current || devPage ? '../' : './';
+const anchor = (target: string) => (current || devPage ? '../' : '') + '#' + target;
 const img = (name: string) => prefix + 'images/' + name;
 const href = (p: Product) => prefix + p.slug + '/';
 const query = new URLSearchParams(import.meta.env.SSR ? '' : location.search);
@@ -37,7 +39,7 @@ function Brand(){
   </a>
 }
 function Talk({p, label, style='primary', icon=false}: {p?:Product;label?:string;style?:string;icon?:boolean}){
-  const msg = p?.planned ? 'Olá, Santorini! Gostaria de saber quando o '+p.name+' estará disponível.' :
+  const msg = devPage ? 'Olá, Santorini! Quero conhecer os planos de Dev sob demanda.' : p?.planned ? 'Olá, Santorini! Gostaria de saber quando o '+p.name+' estará disponível.' :
     p ? 'Olá, Santorini! Gostaria de agendar uma demonstração do '+p.name+' e conhecer os planos de assinatura.' :
     'Olá, Santorini! Gostaria de conversar sobre a melhor solução de gestão para a minha empresa.';
   const fallback = p ? prefix+'?produto='+p.slug+'#contato' : anchor('contato');
@@ -49,11 +51,11 @@ function Talk({p, label, style='primary', icon=false}: {p?:Product;label?:string
 }
 function Header(){
   const [open,setOpen] = useState(false);
-  const [active,setActive] = useState(current?'solucoes':'inicio');
-  const links = [['inicio','Início'],['demo','Ver demo'],['servicos','Serviços'],['solucoes','Sistemas'],['sobre','Sob medida'],['contato','Contato']];
+  const [active,setActive] = useState(devPage?'dev-sob-demanda':current?'solucoes':'inicio');
+  const links = [['demo','Ver demo'],['servicos','Serviços'],['solucoes','Sistemas'],['dev-sob-demanda','Dev sob demanda'],['sobre','Sob medida'],['contato','Contato']];
   useEffect(()=>{
     const scroll = () => {
-      if (current) return;
+      if (current || devPage) return;
       const visible = ['contato','duvidas','sobre','solucoes','servicos'].find(id=>(document.getElementById(id)?.getBoundingClientRect().top??999)<155);
       setActive(visible||'inicio');
     };
@@ -64,7 +66,7 @@ function Header(){
   return <header><div className="wrap bar">
     <Brand/>
     <nav id="menu" className={open?'open':''} aria-label="Principal">
-      {links.map(([id,label])=><a key={id} href={id==='demo'?prefix+'demo/':anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
+      {links.map(([id,label])=><a key={id} href={id==='demo'||id==='dev-sob-demanda'?prefix+id+'/':anchor(id)} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
     </nav>
     <Talk p={current} style="nav-cta" icon/>
     <button className="menu-toggle" aria-expanded={open} aria-controls="menu" aria-label={open?'Fechar menu':'Abrir menu'} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
@@ -75,7 +77,7 @@ function Hero(){
     <Stack src={img('ssi-stack.webp')}/>
     <div className="hero-text">
       <h1>Software de gestão<br/><span>que se adapta a você.</span></h1>
-      <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e software sob medida.</p>
+      <p>A Santorini Sistemas de Informação oferece sistemas por assinatura, personalização e desenvolvimento sob demanda.</p>
       <div className="actions">
         <a className="btn primary hero-demo" href="./demo/"><Play size={17} fill="currentColor"/> Ver demo</a>
         <a className="btn ghost" href="#solucoes">Ver sistemas <ArrowDown size={18}/></a>
@@ -103,11 +105,12 @@ function DemoBanner(){
 function Services(){
   const services = [
     {icon:PanelsTopLeft, title:'Sistemas por assinatura', copy:'Escolha um sistema para o seu setor e conheça os recursos em uma demonstração.', action:'Explorar sistemas', target:'solucoes'},
+    {icon:LayoutGrid, title:'Dev sob demanda', copy:'Reserve horas por mês para automações, integrações e melhorias contínuas.', action:'Ver planos e portal', target:'dev-sob-demanda'},
     {icon:SlidersHorizontal, title:'Personalização', copy:'Adapte um sistema da Santorini com novos relatórios, integrações ou regras de aprovação.', action:'Solicitar adaptação', target:'personalizacao'},
     {icon:CodeXml, title:'Projeto sob medida', copy:'Desenvolva um software próprio a partir dos processos e das necessidades da sua empresa.', action:'Descrever meu projeto', target:'sob-medida'}
   ];
   return <section id="servicos" className="services wrap" aria-label="Serviços da Santorini">
-    {services.map(({icon:Icon, title, copy, action, target})=><a key={title} href={'#'+target}>
+    {services.map(({icon:Icon, title, copy, action, target})=><a key={title} href={target==='dev-sob-demanda'?'./dev-sob-demanda/':'#'+target}>
       <span className="service-icon"><Icon size={26}/></span>
       <h2>{title}</h2><p>{copy}</p>
       <span className="link">{action} <ArrowRight size={17}/></span>
@@ -329,7 +332,7 @@ function Contact() {
 
 function Footer(){
   return <footer><div className="wrap">
-    <Brand/><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('duvidas')}>Dúvidas</a><a href={anchor('contato')}>Contato</a>
+    <Brand/><a href={prefix+'dev-sob-demanda/'}>Dev sob demanda</a><a href={anchor('servicos')}>Serviços</a><a href={anchor('solucoes')}>Sistemas</a><a href={anchor('sobre')}>Sob medida</a><a href={anchor('duvidas')}>Dúvidas</a><a href={anchor('contato')}>Contato</a>
     <small suppressHydrationWarning>© {new Date().getFullYear()} Santorini Sistemas de Informação</small>
   </div></footer>
 }
@@ -339,7 +342,7 @@ export default function App(){
     if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
   },[]);
   return <><a href="#principal" className="skip">Pular para o conteúdo</a><Header/>
-    <main id="principal">{current?<Detail p={current}/>:<><Hero/><DemoBanner/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
+    <main id="principal">{devPage?<DevPage/>:current?<Detail p={current}/>:<><Hero/><DemoBanner/><Services/><Catalog/><About/><FAQ/><Contact/></>}</main>
     <Footer/></>
 }
 if (root) {

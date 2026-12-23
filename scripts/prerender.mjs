@@ -27,7 +27,9 @@ const website = {
   '@type': 'WebSite', '@id': origin + '#website', url: origin,
   name: brand, alternateName: 'Santorini SSI', inLanguage: 'pt-BR', publisher: { '@id': org['@id'] }
 };
-for (const product of [null, ...products]) {
+const service = {slug:'dev-sob-demanda', name:'Dev sob demanda', title:'Santorini',
+  intro:'Desenvolvimento por horas mensais para integrações, automações e melhorias de sistemas.'};
+for (const product of [null, ...products, service]) {
   const slug = product?.slug ?? 'home';
   const folder = product ? slug + '/' : '';
   const file = 'dist/' + folder + 'index.html';
@@ -36,17 +38,19 @@ for (const product of [null, ...products]) {
   if (!template.includes(placeholder)) throw new Error('Raiz da página ausente em ' + file);
   const { default: App } = await renderPage(slug);
   const html = renderToString(createElement(App));
-  if (!html.includes('<h1>') || (product && !html.includes(product.title))) {
+  if (!html.includes('<h1>') || (product === service ? !html.includes('Dev sob') : product && !html.includes(product.title))) {
     throw new Error('Conteúdo ausente em ' + file);
   }
   const url = origin + folder;
   urls.push(url);
-  const image = origin + 'images/' + (product?.slug ?? 'ssi-institucional') + '.webp';
+  const image = origin + 'images/' + (product === service ? 'ssi-institucional' : product?.slug ?? 'ssi-institucional') + '.webp';
   const page = {
     '@type': product ? 'WebPage' : 'CollectionPage', '@id': url + '#pagina', url,
     name: product ? product.name + ' | ' + product.title : brand, inLanguage: 'pt-BR',
     isPartOf: { '@id': website['@id'] }, publisher: { '@id': org['@id'] }, image,
-    ...(product ? {description: product.intro} : {
+    ...(product === service ? {description:service.intro, mainEntity:{
+      '@type':'Service', name:service.name, provider:{'@id':org['@id']}, url
+    }} : product ? {description: product.intro} : {
       mainEntity: {
         '@type': 'ItemList', name: 'Sistemas da Santorini',
         itemListElement: products.map((p,i) => ({

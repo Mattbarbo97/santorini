@@ -197,7 +197,7 @@ footer small{margin-left:auto;font-weight:500}
 @media(max-width:363px){.bar>.btn{display:none}}
 
 /* Formas de contratação */
-.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:48px 53px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:48px 53px}
 .services a{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(25px,3.1vw,48px)}
 .services a:first-child{padding-left:0}
 .services a:last-child{padding-right:0}
@@ -298,3 +298,18 @@ nav a[href$="demo/"]:before{content:'';width:7px;height:7px;border-radius:50%;ba
 @media(max-width:740px){.stack-trigger span{left:88%;bottom:4%;font-size:10px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.stack-stage{transform:none!important}.stack-stage .trace{stroke-dasharray:none}}
 .stack-stage .echo{transform-origin:center top}
+
+@media(min-width:931px){
+ nav{gap:clamp(13px,1.7vw,26px)}
+ .services a{padding-inline:clamp(16px,1.65vw,27px)}
+ .services h2{font-size:clamp(18px,1.52vw,22px)}
+ .services .link{font-size:14px}
+}
+@media(min-width:931px) and (max-width:1190px){
+ .bar .full-label{display:none}.bar .short-label{display:inline}
+ nav{gap:13px;font-size:13px}
+}
+@media(min-width:741px) and (max-width:930px){
+ .services{grid-template-columns:1fr 1fr;row-gap:32px}
+ .services a:nth-child(odd){padding-left:0;border:0}
+}
