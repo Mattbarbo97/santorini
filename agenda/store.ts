@@ -1,3 +1,4 @@
+import { local, persist, localChange } from "./local";
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth } from "firebase/auth";
 import {
@@ -11,7 +12,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { initial, slots, midnight, type Shop, type Booking } from "./model";
+import { slots, midnight, type Shop, type Booking } from "./model";
 const env = import.meta.env;
 const test = env.DEV && env.VITE_EMULATOR === "true";
 const config = test
@@ -25,16 +26,6 @@ const db = app ? getFirestore(app) : null;
 if (test && auth && db) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
-}
-const key = "santorini-agenda-preview-1";
-const local = (): { shop: Shop; bookings: Booking[] } =>
-  JSON.parse(localStorage.getItem(key) || "null") || {
-    shop: initial,
-    bookings: [],
-  };
-function persist(state: ReturnType<typeof local>) {
-  localStorage.setItem(key, JSON.stringify(state));
-  window.dispatchEvent(new Event("agenda"));
 }
 export async function save(id: string, shop: Shop) {
   if (db) await setDoc(doc(db, "shops", id), shop);
@@ -92,20 +83,7 @@ export function listen(
 }
 export async function change(id: string, b: Booking, cancel = false) {
   if (!db) {
-    await navigator.locks.request(key, () => {
-      const state = local();
-      if (
-        !cancel &&
-        state.bookings.flatMap(slots).some((s) => slots(b).includes(s))
-      )
-        throw Error();
-      persist({
-        ...state,
-        bookings: cancel
-          ? state.bookings.filter((x) => x.id !== b.id)
-          : [...state.bookings, b],
-      });
-    });
+    await localChange(b, cancel);
     return;
   }
   const batch = writeBatch(db),

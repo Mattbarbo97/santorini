@@ -214,6 +214,7 @@ function Agenda({ id, uid }: { id: string; uid: string }) {
             Sair
           </button>
         )}
+        {!auth && owner && <a href="../connect/">Connect ↗</a>}
       </nav>
       {msg && (
         <div className="notice" role="status">
@@ -460,7 +461,7 @@ function Agenda({ id, uid }: { id: string; uid: string }) {
                         <p>
                           {b.client} · {cash(b.price)}
                         </p>
-                        {owner && (
+                        {owner && (auth || !b.uid.startsWith("connect-")) && (
                           <a href={"https://wa.me/55" + b.phone}>{b.phone}</a>
                         )}
                         <button
