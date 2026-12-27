@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /shops/{owner} {
+   function signed() {return request.auth != null;}
+   function mine() {return signed() && request.auth.uid == owner;}
+   allow get: if true;
+   allow create,update: if mine();
+   function booking(id) {return /databases/$(database)/documents/shops/$(owner)/bookings/$(id);}
+   function lock(b,n) {
+    let key=b.pro+'_'+string(b.slot+n);
+    return /databases/$(database)/documents/shops/$(owner)/busy/$(key);
+   }
+   function locked(b,n) {
+    return b.size <= n || (!exists(lock(b,n)) && getAfter(lock(b,n)).data.id == b.id);
+   }
+   function released(b,n) {return b.size <= n || !existsAfter(lock(b,n));}
+   function valid(b) {
+    let s=get(/databases/$(database)/documents/shops/$(owner)).data;
+    let item=s.services[b.svc];
+    let start=(b.slot-6)%48;
+    let day=(int((b.slot-6) / 48)+4)%7;
+    return b.slot is int && b.slot > request.time.toMillis() / 1800000 && b.slot < request.time.toMillis() / 1800000+1489
+     && day in s.days && start>=s.start && start+b.size<=s.end
+     && b.member is int && b.member>=0 && b.pro==s.team[b.member].id && b.professional==s.team[b.member].name
+     && b.svc is int && b.svc>=0 && b.size in [1,2,3,4]
+     && b.size==item.size && b.title==item.name && b.price==item.price;
+   }
+   match /bookings/{id} {
+    allow read: if mine() || (signed() && resource.data.uid==request.auth.uid);
+    allow create: if signed() && check(request.resource.data);
+    function check(b) {
+     return b.keys().hasOnly(['id','uid','client','phone','pro','professional','svc','title','price','size','slot','member'])
+      && b.id==id && id.matches('[a-f0-9-]{36}') && b.uid==request.auth.uid
+      && b.client is string && b.client.size()>=2 && b.client.size()<=80
+      && b.phone.matches('[0-9]{10,11}') && valid(b)
+      && locked(b,0) && locked(b,1) && locked(b,2) && locked(b,3);
+    }
+    function cleared(b) {return released(b,0) && released(b,1) && released(b,2) && released(b,3);}
+    allow delete: if (mine() || (signed() && resource.data.uid==request.auth.uid)) && cleared(resource.data);
+   }
+   match /busy/{key} {
+    allow read: if true;
+    function matchesBooking(d) {
+     let b=getAfter(booking(d.id)).data;
+     return d.keys().hasOnly(['id','slot']) && b.uid==request.auth.uid && d.slot is int
+       && d.slot>=b.slot && d.slot<b.slot+b.size && key==b.pro+'_'+string(d.slot);
+    }
+    allow create: if signed() && !exists(booking(request.resource.data.id)) && matchesBooking(request.resource.data);
+    allow delete: if signed() && exists(booking(resource.data.id)) && !existsAfter(booking(resource.data.id));
+   }
+  }
+ }
+}
