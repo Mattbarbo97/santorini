@@ -157,7 +157,8 @@ function Agenda({ id, uid }: { id: string; uid: string }) {
       <p>Não foi possível abrir a agenda. Confira a conexão e recarregue.</p>
     );
   if (shop === undefined) return <p>Carregando agenda…</p>;
-  if (!shop && !owner) return <p>Estabelecimento não encontrado.</p>;
+  if (!owner && (!shop?.team?.length || !shop.services?.length || !shop.days?.length))
+    return <p>Este estabelecimento não está disponível para reservas.</p>;
   const s = shop || initial,
     v = s.services[index] || s.services[0],
     p = s.team[member] || s.team[0];
@@ -231,6 +232,9 @@ function Agenda({ id, uid }: { id: string; uid: string }) {
               </a>
             )}
           </div>
+          {!shop && auth && (
+            <p>Os dados abaixo são exemplos. Revise a equipe, os serviços, os preços e os horários antes de salvar. Depois, use “Copiar link” na Agenda para receber reservas.</p>
+          )}
           <Editor
             id={id}
             value={s}
@@ -370,6 +374,7 @@ function Agenda({ id, uid }: { id: string; uid: string }) {
                 }}
               >
                 <small>03 / Seus dados</small>
+            {auth && <p>O estabelecimento receberá seu nome e WhatsApp para administrar esta reserva.</p>}
                 <h2>Confirmar reserva</h2>
                 <label>
                   Nome
