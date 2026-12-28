@@ -10,6 +10,8 @@ export default defineConfig({
       input: {
         home: resolve(__dirname, 'index.html'),
         devDemand: resolve(__dirname, 'dev-sob-demanda/index.html'),
+        connect: resolve(__dirname, 'connect/index.html'),
+        agenda: resolve(__dirname, 'agenda/index.html'),
         barbearia: resolve(__dirname, 'barbearia/index.html'),
         advocacia: resolve(__dirname, 'advocacia/index.html'),
         demo: resolve(__dirname, 'demo/index.html'),
