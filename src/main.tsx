@@ -115,7 +115,9 @@ function Card({p}:{p:Product}){
       </div>
     </a>
     <div className="card-foot">
-      <a className="link" href={href(p)} aria-label={'Conhecer '+p.name}>Conhecer sistema <ArrowRight size={17}/></a>
+      {p.slug === 'garageflow'
+        ? <a className="link" href="/garageflow/demo/" aria-label="Testar GarageFlow sem cadastro">Testar sem cadastro <ArrowRight size={17}/></a>
+        : <a className="link" href={href(p)} aria-label={'Conhecer '+p.name}>Conhecer sistema <ArrowRight size={17}/></a>}
       <a className="quick" title={'Conversar sobre '+p.name} aria-label={'Conversar sobre '+p.name} href={whatsappUrl('Olá, SSI! Gostaria de saber mais sobre o '+p.name+'.')||prefix+'?produto='+p.slug+'#contato'} target={whatsappReady?'_blank':undefined} rel="noreferrer"><MessageCircle size={19}/></a>
     </div>
   </article>
@@ -181,7 +183,11 @@ function Detail({p}:{p:Product}){
         <div><div className="signature"><p.icon size={25}/>{p.name} <small>por SSI</small></div>
         {p.planned&&<span className="planned">Em desenvolvimento</span>}
         <h1>{p.title}</h1><p>{p.intro}</p>
-        <div className="actions"><Talk p={p}/><a className="btn ghost" href={prefix+'?produto='+p.slug+'#contato'}>{p.planned?'Falar sobre o projeto':'Consultar planos'}</a></div></div>
+        <div className="actions">
+          {p.slug === 'garageflow'
+            ? <a className="btn primary" href="/garageflow/demo/"><Play size={17} fill="currentColor"/> Testar sem cadastro</a>
+            : <Talk p={p}/>}
+          <a className="btn ghost" href={prefix+'?produto='+p.slug+'#contato'}>{p.planned?'Falar sobre o projeto':'Consultar planos'}</a></div></div>
         <img className={p.screenshot?'screen':''} src={img(p.screenshot||p.slug+'.webp')} alt={p.screenshot?'Tela do '+p.name:p.alt}/>
       </div>
     </div></section>

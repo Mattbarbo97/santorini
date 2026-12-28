@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GarageFlow | Demonstração para oficinas • Santorini</title>
+<meta name="description" content="Experimente o GarageFlow sem cadastro. Aprove um orçamento, conclua uma ordem de serviço e simule o recebimento.">
+<meta property="og:title" content="GarageFlow | Teste sem cadastro">
+<meta property="og:description" content="Do orçamento ao pagamento em uma oficina fictícia. Teste no celular.">
+<meta property="og:image" content="https://santorini-ten.vercel.app/images/garageflow.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101316;color:#f2f4f5;font:15px/1.45 system-ui,sans-serif;color-scheme:dark;--line:#30363b;--accent:#ff8948;--soft:#abb3bc}main,header,footer{width:min(1110px,92%);margin:auto}header,footer,.line,.actions,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px;border-bottom:1px solid var(--line)}.brand{font-size:23px;letter-spacing:-1px;font-weight:850;font-style:italic}.brand span,a{color:var(--accent)}.brand:before{content:'';display:inline-block;width:22px;height:17px;transform:skew(-26deg);margin-right:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px)}small,.soft,footer{color:var(--soft);font-size:13px}button,input,select{font:inherit;color:inherit;background:#1b2025;border:1px solid #394047;border-radius:9px;padding:11px 15px;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:var(--accent);filter:brightness(1.12)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ffb789;outline-offset:2px}.primary{color:#20150f;background:var(--accent);border-color:transparent;font-weight:750}.heading{margin:25px 0 18px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.6px}.tag{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700}.hero{display:grid;grid-template-columns:1fr 44%;background:linear-gradient(120deg,#22272e 30%,#2e2825);border:1px solid #413932;border-radius:17px;overflow:hidden;align-items:center}.intro{padding:24px 28px}.intro h2{font-size:clamp(21px,2.4vw,28px);margin:6px 0}.intro p{color:#c6cbd0;margin-bottom:18px;font-size:14px}.hero svg{width:100%;max-height:220px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 26px}.metric{background:#191e22;text-align:left;border:1px solid var(--line);padding:16px 20px;border-radius:12px}.metric b{font-size:clamp(19px,2vw,26px);display:block;font-variant-numeric:tabular-nums;letter-spacing:-.6px}.metric small{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:5px}.metric small:before,.pill:before{content:'';display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--tone)}.metric[aria-pressed=true]{border-color:var(--tone)}.actions{justify-content:flex-start}.actions>*{font-size:14px;padding:10px}#search{width:245px}.list{border-radius:13px;border:1px solid var(--line);margin:14px 0;overflow:hidden}.row{display:grid;grid-template-columns:1.2fr 1fr 1.1fr .9fr 14px;gap:12px;width:100%;border:0;background:#191d21;text-align:left;border-radius:0;align-items:center;padding:15px 20px}.row+.row{border-top:1px solid var(--line)}.row:hover{background:#22282d}.row small{display:block;font-weight:400;margin-top:2px}.pill{color:var(--tone);display:inline-flex;align-items:center;gap:7px;width:fit-content;font-size:12px;border-radius:25px;background:color-mix(in srgb,var(--tone) 10%,transparent);padding:6px 11px}.amount{text-align:right;font-variant-numeric:tabular-nums}.arrow{font-size:22px;color:var(--soft)}footer{padding:12px 0 35px;flex-wrap:wrap}dialog{width:min(470px,94vw);background:#1a1f24;color:inherit;border:1px solid #3b4349;border-radius:16px;padding:23px;max-height:92dvh}dialog::backdrop{background:#05080cc7}dialog .line{margin-bottom:15px}dialog h2{margin:7px 0}dialog p{margin:9px 0 18px;color:#c2c8ce}dialog .primary,dialog input,dialog select{width:100%}dialog label{display:block;font-size:13px;color:#c9d0d5;margin:10px 0}dialog input,dialog select{margin-top:4px;color:white;font-size:16px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.empty{padding:30px;text-align:center}.note{margin:10px 0 0;font-size:12px;color:var(--soft)}#feedback{color:#79dfae;font-size:14px}#feedback:not(:empty){margin:14px 0}.close{padding:6px 12px;font-size:18px}
+@media(max-width:740px){header{height:64px}.brand{font-size:19px}header .soft,.arrow{display:none}.hero{grid-template-columns:1fr;position:relative}.intro{padding:18px;z-index:1}.hero svg{position:absolute;opacity:.16;right:-20%;bottom:0}.metrics{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 22px}.metric{padding:11px}.metric small{font-size:12px;gap:5px}.row{grid-template-columns:1fr auto;gap:9px;padding:14px}.row>span:nth-child(2){text-align:right}.row>span{overflow-wrap:anywhere;min-width:0}.row>span:nth-child(2){max-width:38vw}.heading{margin:18px 0 12px;flex-wrap:wrap}.heading button{padding:11px 9px;font-size:13px}.actions{width:100%;gap:7px}#search{flex:1;width:0}.actions select{max-width:44%}.row .pill{font-size:11px}.intro p{font-size:13px}footer{font-size:12px}dialog{padding:17px}}
+.intro,dialog,.row>span,.metric{overflow-wrap:anywhere;min-width:0}.metric b{font-size:clamp(17px,2vw,26px)}@media(max-width:360px){.row{padding:12px 9px;gap:7px}.row .pill{padding:6px}.metric{padding:9px}}
+</style>
+<header><div class="brand">Garage<span>Flow</span></div><span class="soft">Demonstração interativa • Dados fictícios</span><button id="reset">↺ Reiniciar</button></header>
+<main>
+<div class="heading"><div><div class="tag">Oficina Horizonte · Demo</div><h1>Painel da oficina</h1></div><button class="primary" id="create">＋ Novo orçamento</button></div>
+<section class="hero"><div class="intro" id="tour"></div>
+<svg viewBox="0 0 510 210" aria-hidden="true" fill="none">
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#fed1aa" opacity=".12"/></pattern>
+<linearGradient id="body" x2="0" y2="1"><stop stop-color="#ffd1a7"/><stop offset=".32" stop-color="#ff964f"/><stop offset=".68" stop-color="#e15a20"/><stop offset="1" stop-color="#752c16"/></linearGradient>
+<g id="wheel"><circle r="34" fill="#101214" stroke="#44484a" stroke-width="3"/><circle r="24" fill="#262a2f" stroke="#c8c6c2" stroke-width="2"/><path d="M-21 0H21M0-21V21M-15-15L15 15M15-15L-15 15" stroke="#848b90" stroke-width="5"/><circle r="7" fill="#0e1115" stroke="#c1c3c4"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h510v210H0z"/><path stroke="#e89356" opacity=".6" d="M29 187H478M29 182v10m449-10v10M29 40H478M29 35v10m449-10v10" stroke-dasharray="5 4"/>
+<ellipse cx="258" cy="177" rx="224" ry="9" fill="#090b0c"/>
+<path fill="url(#body)" stroke="#ffac77" d="M34 143L40 101 101 89Q139 65 193 55Q244 48 291 60L364 94Q428 99 464 120L478 148 471 158H39Z"/>
+<path fill="#151d24" stroke="#643b2b" d="M107 93Q165 59 212 60L205 92ZM221 60Q266 57 290 67L348 94 219 92Z"/>
+<path d="M144 87L183 66 204 64 165 87M235 65L262 67 299 89 267 87" fill="#39444d"/>
+<path d="M47 127L354 112 276 138 155 144ZM173 150L350 144 342 154H169Z" fill="#922e15" opacity=".7"/>
+<path d="M210 95L209 137 328 137 343 101M221 104h18M123 104h17" stroke="#73371c" stroke-width="2"/>
+<path fill="#fff2d6" d="M419 114L461 122 469 132 438 128Z"/><path fill="#a01f16" d="M39 106L82 104 70 117 38 118Z"/>
+<path d="M444 142h30l5 10h-34M42 143h35l-3 11H39" fill="#171c20"/>
+<use href="#wheel" x="119" y="146"/><use href="#wheel" x="394" y="146"/>
+</svg></section>
+<div id="feedback" role="status"></div>
+<div class="metrics" id="metrics"></div>
+<div class="heading"><h2>Atendimentos <small id="count"></small></h2><div class="actions"><input type="search" id="search" placeholder="Buscar…" aria-label="Buscar atendimento"><select id="filter" aria-label="Filtrar por situação"><option value="">Todas as etapas</option></select></div></div>
+<div class="list" id="list"></div>
+</main>
+<footer><span>Simulação local com dados fictícios. Recarregar a página apaga as alterações.</span><a href="/?produto=garageflow#contato" target="_blank" rel="noopener noreferrer">Consultar planos na Santorini ↗</a></footer>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const states=['Aguardando aprovação','Em serviço','A receber','Pago']
+const colors=['#ffc274','#8abfff','#c7a4ff','#74dfaf']
+const money=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const samples=[
+['Camila Rocha','Honda Civic','Revisão de freios',18000,12000,0],
+['Bruno Nunes','Fiat Argo','Troca de óleo',16500,6500,1],
+['Laura Ramos','Jeep Renegade','Suspensão dianteira',78000,32000,2],
+['André Lima','VW Polo','Alinhamento',0,12500,0],
+['Nina Lopes','Chevrolet Onix','Revisão periódica',41000,21000,3],
+['Pedro Costa','Toyota Corolla','Kit de embreagem',98000,49000,1],
+['Luiza Sá','Ford Ka','Troca de bateria',44000,5000,3]]
+let jobs,focusId
+const total=j=>j.parts+j.labor
+const sum=stage=>jobs.filter(j=>j.stage===stage).reduce((s,j)=>s+total(j),0)
+const pill=j=>'<span class="pill" style="--tone:'+colors[j.stage]+'">'+states[j.stage]+'</span>'
+states.forEach((s,i)=>$('filter').add(new Option(s,i)))
+function reset(){
+ jobs=samples.map(([client,car,service,parts,labor,stage],i)=>({id:1048-i,client,car,service,parts,labor,stage,method:stage===3?'Pix':''}))
+ focusId=1048
+ refresh('')
+}
+function refresh(msg){
+ $('search').value=$('filter').value=''
+ $('feedback').textContent=msg
+ render()
+}
+function render(){
+ const j=jobs.find(x=>x.id===focusId)
+ const steps=['Aprove o orçamento','Conclua a ordem de serviço','Registre o pagamento','Atendimento concluído']
+ const copy=['Confira as peças e a mão de obra antes de gerar a OS.','Finalize o serviço para lançar o valor a receber.','Simule o recebimento e confira o caixa.','O valor já entrou no total recebido. Experimente criar outro orçamento.']
+ $('tour').innerHTML='<div class="tag">'+(j.stage===3?'Simulação concluída':'Passo '+(j.stage+1)+' de 3')+' · '+esc(j.car)+'</div><h2>'+steps[j.stage]+'</h2><p>'+copy[j.stage]+'</p><button class="primary">'+['Ver orçamento','Abrir OS','Receber','Criar orçamento'][j.stage]+' →</button>'
+ $('tour').querySelector('button').onclick=()=>j.stage===3?edit():detail(j)
+ $('metrics').innerHTML=['Orçamentos','Em serviço','A receber','Recebido'].map((label,i)=>'<button class="metric" style="--tone:'+colors[i]+'" aria-pressed="'+($('filter').value===String(i))+'" data-stage="'+i+'"><small>'+label+'</small><b>'+(i<2?jobs.filter(x=>x.stage===i).length:money(sum(i)))+'</b></button>').join('')
+ const shown=jobs.filter(x=>($('filter').value===''||x.stage===+$('filter').value)&&plain([x.client,x.car,x.service,x.id].join(' ')).includes(plain($('search').value.trim())))
+ $('count').textContent='('+shown.length+')'
+ $('list').innerHTML=shown.map(x=>'<button class="row" data-id="'+x.id+'"><span>'+esc(x.car)+'<small>'+esc(x.service)+'</small></span><span>'+esc(x.client)+'<small>'+(x.stage?'OS':'Orçamento')+' #'+x.id+'</small></span>'+pill(x)+'<span class="amount">'+money(total(x))+'</span><span class="arrow">›</span></button>').join('')||'<div class="empty">Nenhum atendimento encontrado. <button id="clear">Limpar filtros</button></div>'
+}
+$('metrics').onclick=e=>{const b=e.target.closest('button');if(b){$('filter').value=$('filter').value===b.dataset.stage?'':b.dataset.stage;render()}}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)b.id==='clear'?refresh(''):detail(jobs.find(x=>x.id===+b.dataset.id))}
+$('search').oninput=$('filter').onchange=render
+const modal=$('modal')
+function openBox(title,body){
+ modal.innerHTML='<div class="line"><h2 id="title">'+title+'</h2><button class="close" aria-label="Fechar">×</button></div>'+body
+ modal.querySelector('.close').onclick=()=>modal.close()
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function detail(j){
+ const line=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>'
+ openBox((j.stage?'OS':'Orçamento')+' #'+j.id,pill(j)+'<h2>'+esc(j.car)+'</h2><p>'+esc(j.client)+' · '+esc(j.service)+'</p>'+line('Peças',money(j.parts))+line('Mão de obra',money(j.labor))+'<hr>'+line('Total',money(total(j)))+
+ (j.stage===0?'<button id="edit" style="margin-bottom:12px;width:100%">Editar orçamento</button>':'')+
+ (j.stage===2?'<label>Forma de pagamento<select id="method"><option>Pix</option><option>Débito</option><option>Crédito</option><option>Dinheiro</option></select></label>':'')+
+ (j.stage===3?line('Recebido via',esc(j.method)):'<button class="primary" id="next">'+['Aprovar e gerar OS','Concluir serviço','Confirmar recebimento'][j.stage]+'</button>')+'<p class="note">Simulação sem cobrança real.</p>')
+ if($('edit'))$('edit').onclick=()=>edit(j)
+ if($('next'))$('next').onclick=()=>{
+  if(j.stage===2)j.method=$('method').value
+  j.stage++;focusId=j.id;modal.close()
+  refresh(['','OS #'+j.id+' criada.','Serviço concluído. '+money(total(j))+' a receber.',money(total(j))+' recebidos via '+j.method+'.'][j.stage])
+  window.scrollTo(0,0)
+ }
+}
+function edit(job){
+ const field=(key,title,numeric=false)=>'<label>'+title+'<input required name="'+key+'" '+(numeric?'inputmode="decimal" pattern="[0-9]{1,5}([.,][0-9]{1,2})?" title="Use até cinco dígitos e duas casas decimais"':'maxlength="38" pattern=".*\\S.*"')+' value="'+(numeric?((job?.[key]||0)/100).toFixed(2).replace('.',','):esc(job?.[key]||''))+'"></label>'
+ openBox(job?'Editar orçamento':'Novo orçamento','<form><small>Use somente dados fictícios.</small>'+field('client','Cliente')+field('car','Veículo')+field('service','Serviço')+'<div class="split">'+field('parts','Peças (R$)',true)+field('labor','Mão de obra (R$)',true)+'</div><div class="line"><span>Total</span><b id="total"></b></div><button class="primary">Salvar orçamento</button></form>')
+ const form=modal.querySelector('form')
+ function read(){
+  const data=Object.fromEntries(new FormData(form))
+  for(const k of ['parts','labor'])data[k]=Math.round(Number(data[k].replace(',','.'))*100)
+  return data
+ }
+ form.oninput=()=>{const v=total(read());$('total').textContent=Number.isFinite(v)?money(v):'—';form.elements.labor.setCustomValidity(v>0?'':'Informe um total positivo.')}
+ form.oninput()
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const j=job||{id:jobs[0].id+1,stage:0}
+  Object.assign(j,read());if(!job)jobs.unshift(j)
+  focusId=j.id;refresh('Orçamento salvo.');detail(j)
+ }
+}
+$('create').onclick=()=>edit()
+$('reset').onclick=()=>{
+ openBox('Reiniciar a demo?','<p>Suas alterações serão descartadas e os exemplos originais voltarão ao painel.</p><button id="confirm" class="primary">Restaurar exemplos</button>')
+ $('confirm').onclick=()=>{modal.close();reset()}
+}
+reset()
+</script>
+</html>
